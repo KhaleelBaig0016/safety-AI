@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Safety Tourism AI</title>
+<meta name="claude:search" content="Safety Tourism AI is a demo tourism website for India with a tourist safety centre (SOS, live trip sharing, check-ins, trusted contacts). It shows hotels, transport, attractions, food, shopping, translation, weather, events, an AI assistant and a trip planner with SVG maps. Dark navy and teal design. Similar to a travel super app.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header><div class="bar">
+<a class="logo" href="#home" aria-label="Safety Tourism AI home">
+<svg width="38" height="38" viewBox="0 0 48 48" role="img" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#0E2440" stroke="#2DD4BF" stroke-width="2"/><path d="M24 8c-6 0-10 4.500-10 10 0 7 10 18 10 18s10-11 10-18c0-5.500-4-10-10-10z" fill="#2DD4BF"/><circle cx="24" cy="18" r="4.500" fill="#07162B"/><path d="M8 38c6-4 12-4 16 0s10 4 16 0" fill="none" stroke="#F5A942" stroke-width="2.500" stroke-linecap="round"/></svg>
+Safety Tourism AI</a>
+<nav id="nav"></nav></div></header>
+<main>
+
+<section class="pg" id="p-home">
+<div class="hero"><div>
+<h1>Explore India. Discover More. Travel Smarter.</h1>
+<p class="mut">One place to compare hotels and transport, find food and markets, translate on the spot, check weather and events, and plan the whole trip with Safety AI.</p>
+<p><a class="btn sos" href="#safety">Safety centre</a> <a class="btn" href="#trips">Plan a trip</a> <a class="btn alt" href="#assistant">Ask Safety AI</a></p>
+<p class="note">This is a design demo. Every listing, price and rating is sample data, clearly labelled. Nothing here is a real booking.</p></div>
+<div class="mapbox"><svg id="india" viewBox="0 0 400 420" role="img" aria-label="Map of India with sample destinations"></svg><div id="cityinfo" class="b" style="padding:10px 12px"></div></div></div>
+<div class="card warn" style="margin-top:28px"><div class="b"><h2>Travel smart. Stay safe. <span class="demo">DEMO</span></h2><p class="mut">The core of Safety Tourism AI: consent-based location sharing, route deviation prompts, smart check-ins, one-tap SOS with 100, a trusted contact view and source-backed area advisories.</p><a class="btn sos" href="#safety">Open the safety centre</a></div></div>
+<h2 style="margin-top:36px">Everything in one journey</h2>
+<div class="igrid" id="feat"></div>
+</section>
+
+<section class="pg" id="p-safety"><h2>Safety centre <span class="demo">DEMO</span></h2>
+<p class="note">Demo mode: positions, contacts and alerts are simulated and nothing is sent. This app can’t guarantee safety or dispatch police or ambulances. In an emergency, call 100.</p>
+<div class="row" id="sfc"><button class="chip" data-a="tab" data-v="trip">Live trip</button><button class="chip" data-a="tab" data-v="ci">Check-in</button><button class="chip" data-a="tab" data-v="sos">SOS</button><button class="chip" data-a="tab" data-v="con">Trusted contact</button><button class="chip" data-a="tab" data-v="area">Area info</button><button class="chip" data-a="tab" data-v="near">Nearby help</button><label class="small"><input type="checkbox" id="offc" data-c="off"> Simulate offline</label><button class="chip" data-a="reset">Reset demo</button></div><div id="sf"></div></section>
+<section class="pg" id="p-hotels"><h2>Hotels in Jaipur</h2>
+<p class="note">Sample data. The full build uses a live provider when an API key is added.</p>
+<div class="row"><label>Sort <select id="hs"><option value="rec">Recommended</option><option value="p">Cheapest</option><option value="r">Highest rated</option></select></label>
+<label>Max price ₹<input type="number" id="hp" value="4000" step="500" style="width:100px"></label>
+<label>Stay <select id="hg"><option>Individual</option><option>Group (4+)</option></select></label></div>
+<div class="grid" id="hl"></div></section>
+
+<section class="pg" id="p-transport"><h2>Delhi to Jaipur</h2>
+<p class="note">Sample fares. Booking links open the provider’s own site; Safety Tourism AI never marks a booking as confirmed.</p>
+<div class="row"><button class="chip on" data-s="p">Cheapest</button><button class="chip" data-s="r">Best rated</button><button class="chip" data-s="d">Fastest</button></div>
+<div class="wrap"><table class="tbl"><thead><tr><th>Mode</th><th>Provider</th><th>Pickup and drop</th><th>Time</th><th>Fare</th><th>Rating</th><th></th></tr></thead><tbody id="tl"></tbody></table></div></section>
+
+<section class="pg" id="p-explore"><h2>Explore Jaipur</h2>
+<p class="note">Sample places, hours and tickets. Tap a pin for details.</p>
+<div class="row"><button class="chip on" data-g="1">Solo</button><button class="chip" data-g="2">Two people</button><button class="chip" data-g="5">Family / group (5)</button></div>
+<div class="split"><div class="mapbox"><svg id="cmap" viewBox="0 0 400 320" role="img" aria-label="Map of sample attractions near Jaipur"></svg></div><div class="card" id="pl"></div></div></section>
+
+<section class="pg" id="p-food"><h2>Restaurants and street food</h2>
+<p class="note">Sample restaurants, dishes and price ranges. Estimates only; photos are illustrative.</p>
+<div class="row"><button class="chip on" data-f="all">All</button><button class="chip" data-f="v">Vegetarian</button><button class="chip" data-f="n">Non-vegetarian</button>
+<select id="fb"><option value="">Any budget</option><option>Budget-friendly</option><option>Mid-range</option><option>Premium</option></select></div>
+<div class="grid" id="fl"></div></section>
+
+<section class="pg" id="p-shopping"><h2>Shopping and markets</h2>
+<p class="note">Sample places. Tick two to compare.</p>
+<div class="grid" id="sl"></div><div class="wrap" id="sc" style="margin-top:18px"></div></section>
+
+<section class="pg" id="p-assistant"><h2>Safety AI</h2>
+<p class="note">Scripted demo. The full build calls an LLM with backend tools and never invents prices, hours or availability.</p>
+<div class="chat"><div id="ch"><div class="msg a">Namaste! Tell me where you’re going, your budget and how many travellers.</div></div>
+<div class="row" id="qs"></div></div></section>
+
+<section class="pg" id="p-trips"><h2>Trip planner</h2>
+<div class="row"><label>Days <input type="number" id="td" value="3" min="1" max="10" style="width:70px"></label>
+<label>Travellers <input type="number" id="tt" value="2" min="1" max="12" style="width:70px"></label>
+<label>Budget ₹<input type="number" id="tb" value="25000" step="1000" style="width:110px"></label></div>
+<div class="split"><div class="card"><div class="b" id="bd"></div></div><div class="card"><div class="b" id="it"></div></div></div>
+<p class="note" style="margin-top:18px">Estimates use sample averages. Saving and editing itineraries needs the backend and database.</p></section>
+
+<section class="pg" id="p-profile"><h2>Profile and saved preferences</h2>
+<p class="note">You approve what is remembered, and you can delete it any time.</p>
+<div class="card"><div class="b" id="pf"></div></div></section>
+
+<section class="pg" id="p-translate"><h2>Translate</h2>
+<p class="note">Sample phrases. The full build adds text, voice input, speech output and language detection.</p>
+<div class="row"><label>Language <select id="lg"></select></label></div><div class="grid" id="tr"></div></section>
+
+<section class="pg" id="p-today"><h2>Today in Jaipur</h2>
+<p class="note">Sample values. Weather will come live from Open-Meteo; events show a last-updated time.</p>
+<div class="split"><div class="card"><div class="b"><h3>Weather: 26°C, partly cloudy</h3><p class="mut small">Humidity 48% · Wind 12 km/h · Rain chance 10%</p><svg id="wx" viewBox="0 0 320 120" style="width:100%"></svg></div></div>
+<div class="card"><div class="b"><h3>Nearby facilities</h3><span class="tag">Pharmacy 300 m</span><span class="tag">ATM 150 m</span><span class="tag">Hospital directory</span><span class="tag">Tourist centre</span><span class="tag">Bus stand 1.2 km</span>
+<h3 style="margin-top:14px">Events</h3><p class="small">Kite Festival · 14 Jan · Free (sample)<br>Handicraft Expo · 20–25 Jan · ₹50 (sample)<br>Folk Music Evening · Sat 7 pm · ₹300 (sample)</p><p class="mut small">Last updated: demo data</p></div></div></div></section>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>
